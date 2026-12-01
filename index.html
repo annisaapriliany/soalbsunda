@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CBT ASAS Bahasa Sunda Kelas V - SDN Ciherang</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            sunda: {
+              50: '#f0fdf4',
+              100: '#dcfce7',
+              500: '#16a34a',
+              600: '#166534',
+              700: '#15803d',
+              800: '#116632',
+              900: '#052e16',
+            },
+            accent: {
+              500: '#eab308',
+              600: '#ca8a04',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @media print {
+      .no-print { display: none !important; }
+      .print-only { display: block !important; }
+      body { background: white; color: black; }
+      .print-border { border: 1px solid #ccc; padding: 15px; border-radius: 8px; }
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #f1f1f1;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="bg-slate-100 font-sans text-slate-800 antialiased min-h-screen flex flex-col justify-between">
+
+  <!-- LOGIN / START MODAL OVERLAY -->
+  <div id="startScreen" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/80 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden border border-slate-100">
+      <!-- Kop Modal -->
+      <div class="bg-sunda-700 p-6 text-white text-center relative overflow-hidden">
+        <div class="absolute -right-10 -bottom-10 opacity-10">
+          <i class="fas fa-graduation-cap text-9xl"></i>
+        </div>
+        <div class="flex items-center justify-center space-x-4 mb-3">
+          <img src="https://placehold.co/60x60/166534/ffffff?text=SDN+Ciherang" alt="Logo SD" class="h-14 w-14 rounded-full border-2 border-amber-400 bg-white p-1 object-contain" onerror="this.src='https://placehold.co/60x60/166534/ffffff?text=SD'"/>
+          <div class="text-left">
+            <h2 class="text-xs font-semibold uppercase tracking-wider text-amber-300">Pemerintah Kab. Bandung</h2>
+            <h3 class="text-sm font-bold tracking-tight">DINAS PENDIDIKAN KEC. NAGREG</h3>
+            <h1 class="text-xl font-black text-white">SDN CIHERANG</h1>
+          </div>
+        </div>
+        <div class="border-t border-sunda-500/50 pt-2 mt-2">
+          <p class="text-xs text-sunda-100 uppercase tracking-widest font-semibold">Ujian Berbasis Komputer (CBT)</p>
+          <p class="text-base font-bold text-amber-300">ASSESMEN SUMATIF AKHIR SEMESTER (ASAS)</p>
+          <p class="text-xs font-medium text-slate-200">Mata Pelajaran: BAHASA SUNDA - KELAS V (LIMA)</p>
+        </div>
+      </div>
+
+      <!-- Form Body -->
+      <div class="p-6 space-y-4">
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 mb-1" for="studentNameInput">
+            <i class="fas fa-user-graduate text-sunda-600 mr-1"></i> Wasta Lengkep (Nama Lengkap Siswa):
+          </label>
+          <input type="text" id="studentNameInput" placeholder="Lebetkeun wasta sakumaha dina absen..." 
+            class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-sunda-500 focus:border-sunda-500 text-slate-800 outline-none transition" required>
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 mb-1" for="studentClassInput">
+            <i class="fas fa-school text-sunda-600 mr-1"></i> Kelas / Nomer Absen:
+          </label>
+          <div class="grid grid-cols-2 gap-3">
+            <input type="text" id="studentClassInput" value="V (Lima)" readonly
+              class="w-full px-4 py-2.5 bg-slate-100 border border-slate-300 rounded-xl text-slate-600 font-medium outline-none cursor-not-allowed">
+            <input type="number" id="studentAbsenInput" placeholder="No. Absen" min="1" max="50"
+              class="w-full px-4 py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-sunda-500 outline-none">
+          </div>
+        </div>
+
+        <div class="bg-amber-50 border-l-4 border-amber-500 p-3.5 rounded-r-xl">
+          <div class="flex items-start">
+            <i class="fas fa-info-circle text-amber-600 mt-0.5 mr-2.5 text-lg"></i>
+            <div class="text-xs text-amber-800 space-y-1">
+              <p class="font-bold">Pituduh Umum (Petunjuk):</p>
+              <ul class="list-disc list-inside space-y-0.5">
+                <li>Waktu pengerjaan: <strong>120 Menit</strong>.</li>
+                <li>Jumlah Soal: 30 Pilihan Ganda & 5 Esai.</li>
+                <li>Pilih salah sahiji jawaban nu pangbenerna.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <button onclick="startExam()" 
+          class="w-full py-3.5 bg-sunda-600 hover:bg-sunda-700 text-white font-bold rounded-xl shadow-lg hover:shadow-xl transform active:scale-95 transition-all flex items-center justify-center text-base">
+          <i class="fas fa-play-circle mr-2"></i> KAWITI UJIAN (MULAI EXAM)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN APP WRAPPER -->
+  <div id="mainExamApp" class="hidden min-h-screen flex flex-col">
+
+    <!-- NAVBAR HEADER -->
+    <header class="bg-sunda-800 text-white sticky top-0 z-40 shadow-md no-print">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+          
+          <!-- Identity -->
+          <div class="flex items-center space-x-3">
+            <div class="bg-white p-1 rounded-full shadow">
+              <img src="https://placehold.co/40x40/166534/ffffff?text=SDN" alt="SD Logo" class="h-9 w-9 rounded-full object-contain" />
+            </div>
+            <div>
+              <h1 class="text-base font-bold text-amber-300 leading-tight">SDN CIHERANG - KECAMATAN NAGREG</h1>
+              <p class="text-xs text-slate-200">ASAS BAHASA SUNDA KELAS V | TAHUN AJARAN 2024/2025</p>
+            </div>
+          </div>
+
+          <!-- Student & Timer Info -->
+          <div class="flex items-center justify-between md:justify-end space-x-4 bg-sunda-900/60 px-4 py-2 rounded-xl border border-sunda-600/50">
+            <div class="text-left md:text-right border-r border-sunda-700 pr-4">
+              <p class="text-[10px] uppercase text-sunda-200 font-semibold tracking-wider">Namina Siswa</p>
+              <p id="displayName" class="text-sm font-bold text-white truncate max-w-[150px] sm:max-w-[200px]">-</p>
+            </div>
+            <div class="flex items-center space-x-2">
+              <i class="fas fa-clock text-amber-400 text-lg animate-pulse"></i>
+              <div>
+                <p class="text-[10px] uppercase text-sunda-200 font-semibold tracking-wider">Sisa Waktu</p>
+                <p id="timerDisplay" class="text-lg font-black font-mono text-amber-300 tracking-wider">120:00</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </header>
+
+    <!-- CONTENT BODY (MAIN GRID) -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+
+        <!-- LEFT/TOP: QUESTION DISPLAY (3 COLS) -->
+        <div class="lg:col-span-3 space-y-6">
+
+          <!-- Card Soal Container -->
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col min-h-[500px]">
+            
+            <!-- Card Header -->
+            <div class="bg-slate-50 border-b border-slate-200 px-6 py-4 flex items-center justify-between">
+              <div class="flex items-center space-x-3">
+                <span id="questionCategoryBadge" class="px-3 py-1 bg-sunda-100 text-sunda-800 text-xs font-bold rounded-full uppercase tracking-wide border border-sunda-200">
+                  Pilihan Ganda
+                </span>
+                <span class="text-sm font-bold text-slate-500">Soal Nomer: <span id="currentQNumDisplay" class="text-sunda-700 text-lg font-black">1</span> / 35</span>
+              </div>
+              <button onclick="toggleBookmark()" id="bookmarkBtn" class="text-xs flex items-center space-x-1.5 px-3 py-1.5 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100 transition">
+                <i class="far fa-bookmark text-amber-500" id="bookmarkIcon"></i>
+                <span id="bookmarkText">Tandaan Soal (Ragu)</span>
+              </button>
+            </div>
+
+            <!-- Context Reading Box (If available) -->
+            <div id="passageContainer" class="hidden bg-amber-50/70 border-b border-amber-200/60 p-5 text-slate-800">
+              <div class="flex items-center text-xs font-bold text-amber-800 uppercase tracking-wider mb-2">
+                <i class="fas fa-book-open mr-2 text-amber-600"></i> Wacana Wawasan / Bacaan:
+              </div>
+              <div id="passageContent" class="text-sm leading-relaxed italic bg-white p-4 rounded-xl border border-amber-200 shadow-sm max-h-60 overflow-y-auto custom-scrollbar">
+                <!-- Dynamic text here -->
+              </div>
+            </div>
+
+            <!-- Question Body -->
+            <div class="p-6 flex-grow flex flex-col justify-between space-y-6">
+              
+              <!-- Question Text -->
+              <div id="questionText" class="text-base sm:text-lg font-semibold text-slate-800 leading-relaxed">
+                <!-- Question Title -->
+              </div>
+
+              <!-- Options Container (For Multiple Choice & Paguneman) -->
+              <div id="optionsContainer" class="space-y-3">
+                <!-- Dynamic options -->
+              </div>
+
+              <!-- Essay Textarea Container (For Questions 31-35) -->
+              <div id="essayContainer" class="hidden space-y-3">
+                <label class="block text-sm font-bold text-slate-700">Tulis Jawaban Hidep di Handap Ieu:</label>
+                <textarea id="essayInput" rows="6" placeholder="Ketik jawaban hidep kalawan jelas jeung lelengkapna..." 
+                  class="w-full p-4 border border-slate-300 rounded-xl focus:ring-2 focus:ring-sunda-500 focus:border-sunda-500 outline-none text-slate-800 text-sm leading-relaxed transition shadow-inner"></textarea>
+                <p class="text-xs text-slate-400 italic"><i class="fas fa-info-circle mr-1"></i>Jawaban esai baris dipariksa sanggeus hasil ujian dikirimkeun.</p>
+              </div>
+
+            </div>
+
+            <!-- Card Footer / Navigation Controls -->
+            <div class="bg-slate-50 border-t border-slate-200 px-6 py-4 flex items-center justify-between">
+              <button onclick="prevQuestion()" id="prevBtn" class="px-5 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 font-semibold text-sm transition flex items-center shadow-sm disabled:opacity-40 disabled:cursor-not-allowed">
+                <i class="fas fa-chevron-left mr-2"></i> Saméméhna
+              </button>
+
+              <button onclick="nextQuestion()" id="nextBtn" class="px-6 py-2.5 rounded-xl bg-sunda-600 hover:bg-sunda-700 text-white font-semibold text-sm transition flex items-center shadow-md">
+                Saterusna <i class="fas fa-chevron-right ml-2"></i>
+              </button>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- RIGHT/BOTTOM: QUESTION NAVIGATION GRID (1 COL) -->
+        <div class="lg:col-span-1 space-y-6 no-print">
+
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-4 sticky top-24">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+              <h3 class="font-bold text-slate-800 text-sm flex items-center">
+                <i class="fas fa-th mr-2 text-sunda-600"></i> Peta Soal (Grid)
+              </h3>
+              <span id="answeredCountBadge" class="text-xs bg-sunda-100 text-sunda-800 px-2 py-0.5 rounded-full font-bold">
+                0 / 35 Terisi
+              </span>
+            </div>
+
+            <!-- Legend -->
+            <div class="grid grid-cols-3 gap-1.5 text-[11px] font-medium text-slate-600 pb-2 border-b border-slate-100">
+              <div class="flex items-center space-x-1">
+                <span class="w-3 h-3 rounded bg-sunda-600 inline-block"></span>
+                <span>Atos</span>
+              </div>
+              <div class="flex items-center space-x-1">
+                <span class="w-3 h-3 rounded bg-amber-400 inline-block"></span>
+                <span>Ragu</span>
+              </div>
+              <div class="flex items-center space-x-1">
+                <span class="w-3 h-3 rounded bg-slate-200 inline-block"></span>
+                <span>Can</span>
+              </div>
+            </div>
+
+            <!-- Grid Buttons Container -->
+            <div id="qGrid" class="grid grid-cols-5 gap-2 max-h-[320px] overflow-y-auto custom-scrollbar p-1">
+              <!-- Rendered via JS -->
+            </div>
+
+            <!-- Submit Action Button -->
+            <div class="pt-3 border-t border-slate-100">
+              <button onclick="confirmSubmit()" class="w-full py-3 bg-red-600 hover:bg-red-700 text-white font-bold rounded-xl shadow hover:shadow-lg transition flex items-center justify-center text-sm">
+                <i class="fas fa-paper-plane mr-2"></i> KUMPULKEUN UJIAN
+              </button>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-white border-t border-slate-200 py-3 text-center text-xs text-slate-500 no-print">
+      <p>© 2024 SDN Ciherang - Kecamatan Nagreg. Aplikasi Ujian ASAS Bahasa Sunda Berbasis Komputer.</p>
+    </footer>
+
+  </div>
+
+  <!-- RESULT / REPORT CARD MODAL -->
+  <div id="resultModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/80 backdrop-blur-md p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-3xl w-full my-8 overflow-hidden border border-slate-200">
+      
+      <!-- Modal Header -->
+      <div class="bg-sunda-800 text-white p-6 relative flex flex-col sm:flex-row items-center justify-between gap-4 no-print">
+        <div>
+          <span class="px-3 py-1 bg-amber-400 text-sunda-900 font-black text-xs rounded-full uppercase tracking-widest">Hasil Resmi Assessment</span>
+          <h2 class="text-2xl font-black text-white mt-1">LEMBAR HASIL UJIAN (HASIL ASAS)</h2>
+          <p class="text-xs text-sunda-200">Mata Pelajaran: Bahasa Sunda - SDN Ciherang</p>
+        </div>
+        <div class="flex space-x-2">
+          <button onclick="window.print()" class="px-4 py-2 bg-amber-500 hover:bg-amber-600 text-sunda-900 font-bold text-xs rounded-xl shadow transition flex items-center">
+            <i class="fas fa-print mr-1.5"></i> Cetak / Simpan PDF
+          </button>
+          <button onclick="closeResultModal()" class="px-3 py-2 bg-sunda-700 hover:bg-sunda-900 text-white text-xs rounded-xl">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Printable Content Body -->
+      <div class="p-6 sm:p-8 space-y-6 text-slate-800 print-border">
+        
+        <!-- Official Header Kop for Print -->
+        <div class="text-center border-b-2 border-slate-800 pb-4 mb-4">
+          <div class="flex items-center justify-between px-4">
+            <img src="https://placehold.co/70x70/166534/ffffff?text=SDN+Ciherang" class="h-16 w-16 object-contain hidden print:block" />
+            <div class="mx-auto text-center">
+              <h4 class="text-xs font-bold uppercase tracking-wider">Pemerintah Kabupaten Bandung</h4>
+              <h3 class="text-sm font-bold uppercase">Dinas Pendidikan Kecamatan Nagreg</h3>
+              <h2 class="text-xl font-black uppercase text-sunda-900">SDN CIHERANG</h2>
+              <p class="text-[10px] italic">Alamat: Jl. Ciherang No. 01, Nagreg, Kab. Bandung</p>
+            </div>
+            <img src="https://placehold.co/70x70/166534/ffffff?text=Bandung" class="h-16 w-16 object-contain hidden print:block" />
+          </div>
+          <div class="border-t border-slate-800 mt-2 pt-1 font-bold text-sm">
+            HASIL EVALUASI SUMATIF AKHIR SEMESTER (ASAS) BAHASA SUNDA KELAS V
+          </div>
+        </div>
+
+        <!-- Student Meta -->
+        <div class="grid grid-cols-2 gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200 text-xs sm:text-sm">
+          <div>
+            <p><span class="text-slate-500 font-medium">Wasta Lengkep:</span> <strong id="resName" class="text-slate-900">---</strong></p>
+            <p><span class="text-slate-500 font-medium">Kelas / Absen:</span> <strong id="resClass" class="text-slate-900">V (Lima)</strong></p>
+          </div>
+          <div class="text-right">
+            <p><span class="text-slate-500 font-medium">Tanggal Ujian:</span> <strong id="resDate" class="text-slate-900">---</strong></p>
+            <p><span class="text-slate-500 font-medium">Waktu Tempuh:</span> <strong id="resTimeUsed" class="text-slate-900">---</strong></p>
+          </div>
+        </div>
+
+        <!-- Score Summary Boxes -->
+        <div class="grid grid-cols-3 gap-4">
+          <div class="bg-sunda-50 border border-sunda-200 p-4 rounded-xl text-center">
+            <p class="text-xs font-bold uppercase text-sunda-700">Skor Pilihan Ganda</p>
+            <p class="text-3xl font-black text-sunda-800 mt-1" id="resPgScore">0 / 30</p>
+            <p class="text-[11px] text-sunda-600 mt-0.5">(Bobot 70%)</p>
+          </div>
+          <div class="bg-amber-50 border border-amber-200 p-4 rounded-xl text-center">
+            <p class="text-xs font-bold uppercase text-amber-700">Persentase PG</p>
+            <p class="text-3xl font-black text-amber-800 mt-1" id="resPgPercent">0%</p>
+            <p class="text-[11px] text-amber-600 mt-0.5" id="resStatusBadge">Status</p>
+          </div>
+          <div class="bg-blue-50 border border-blue-200 p-4 rounded-xl text-center">
+            <p class="text-xs font-bold uppercase text-blue-700">Jawaban Esai</p>
+            <p class="text-3xl font-black text-blue-800 mt-1" id="resEssayCount">0 / 5</p>
+            <p class="text-[11px] text-blue-600 mt-0.5">(Menunggu Penilaian Guru)</p>
+          </div>
+        </div>
+
+        <!-- Detailed Breakdown -->
+        <div>
+          <h3 class="font-bold text-slate-800 text-sm border-b pb-2 mb-3 flex items-center">
+            <i class="fas fa-list-check mr-2 text-sunda-600"></i> Kunci Jawaban & Evaluasi Soal PG
+          </h3>
+          <div id="pgBreakdownList" class="space-y-2 max-h-60 overflow-y-auto custom-scrollbar text-xs">
+            <!-- Dynamic breakdown -->
+          </div>
+        </div>
+
+        <!-- Essay Answers Review Section -->
+        <div>
+          <h3 class="font-bold text-slate-800 text-sm border-b pb-2 mb-3 flex items-center">
+            <i class="fas fa-pen-fancy mr-2 text-sunda-600"></i> Jawaban Esai Siswa & Kunci Jawaban Contoh
+          </h3>
+          <div id="essayReviewList" class="space-y-4 text-xs">
+            <!-- Dynamic essay answers -->
+          </div>
+        </div>
+
+        <!-- Signature Block for Print -->
+        <div class="hidden print:grid grid-cols-2 gap-8 pt-10 text-center text-xs">
+          <div>
+            <p class="mb-12">Orang Tua / Wali Murid</p>
+            <p class="font-bold underline">( ______________________ )</p>
+          </div>
+          <div>
+            <p class="mb-12">Guru Mata Pelajaran / Wali Kelas</p>
+            <p class="font-bold underline">( N. Nining Nurhayati, S.Pd. )</p>
+            <p class="text-[10px]">NIP. 19820512 200901 2 004</p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT DATA & LOGIC -->
+  <script>
+    // DATA EXAM QUESTIONS
+    const questions = [
+      // Q1-Q8
+      {
+        id: 1,
+        type: 'mc',
+        question: "Obat tradisional biasana dijieun tina bahan ....",
+        options: ["a. Plastik", "b. Alam", "c. Beusi", "d. Kaca"],
+        answer: 1 // index 1 -> b
+      },
+      {
+        id: 2,
+        type: 'mc',
+        question: "Salah sahiji conto obat tradisional nyaéta ....",
+        options: ["a. Antibiotik", "b. Vitamin kapsul", "c. Jamu", "d. Suntikan"],
+        answer: 2 // index 2 -> c
+      },
+      {
+        id: 3,
+        type: 'mc',
+        question: "Jahe mangpaat pikeun ....",
+        options: ["a. Ngubaran batuk jeung ngangetkeun awak", "b. Ngecet témbok", "c. Nyieun kaulinan", "d. Nyuci baju"],
+        answer: 0
+      },
+      {
+        id: 4,
+        type: 'mc',
+        question: "Kauntungan ngagunakeun obat tradisional nyaéta ....",
+        options: ["a. Bahanna hésé dipanggihan", "b. Hargana mahal", "c. Bahanna loba kapanggih di sabudeureun urang", "d. Teu aya mangpaatna"],
+        answer: 2
+      },
+      {
+        id: 5,
+        type: 'mc',
+        question: "Sajak nyaéta karya sastra anu ngagunakeun basa anu ....",
+        options: ["a. Basajan pisan", "b. Éndah jeung miboga harti anu jero", "c. Kaku jeung resmi", "d. Teu miboga harti"],
+        answer: 1
+      },
+      {
+        id: 6,
+        type: 'mc',
+        question: "Jalma anu nyieun sajak disebut ....",
+        options: ["a. Guru", "b. Pangarang", "c. Panyajak", "d. Pedagang"],
+        answer: 2
+      },
+      {
+        id: 7,
+        type: 'mc',
+        question: "Salah sahiji téma sajak nyaéta ....",
+        options: ["a. Kaéndahan alam", "b. Jadwal palajaran", "c. Daptar harga barang", "d. Aturan kaulinan"],
+        answer: 0
+      },
+      {
+        id: 8,
+        type: 'mc',
+        question: "Tujuan maca sajak nyaéta pikeun ....",
+        options: ["a. Nganyatakeun rasa jeung pikiran", "b. Ngitung angka", "c. Nyieun gambar", "d. Ngajual barang"],
+        answer: 0
+      },
+
+      // Q9-Q14 (Context Deni)
+      {
+        id: 9,
+        type: 'mc',
+        passage: `"Isuk-isuk, Deni hudang tabuh lima. Sanggeus mandi jeung sarapan, manéhna indit ka sakola ku sapédah. Di sakola, Deni diajar kalayan daria sarta sok mantuan babaturanana anu kasulitan. Sanggeus sakola réngsé, Deni balik ka imah. Di imah, manéhna ngabantu indungna nyapu buruan sarta nyiram tatangkalan. Peutingna, Deni diajar heula saméméh saré."`,
+        question: "Saha ngaran tokoh dina carita di luhur?",
+        options: ["a. Dani", "b. Deni", "c. Doni", "d. Danu"],
+        answer: 1
+      },
+      {
+        id: 10,
+        type: 'mc',
+        passage: `"Isuk-isuk, Deni hudang tabuh lima. Sanggeus mandi jeung sarapan, manéhna indit ka sakola ku sapédah. Di sakola, Deni diajar kalayan daria sarta sok mantuan babaturanana anu kasulitan..."`,
+        question: "Kumaha sipat Deni di sakola?",
+        options: ["a. Puguh-puguh", "b. Malas", "c. Daria diajar", "d. Sok ambek"],
+        answer: 2
+      },
+      {
+        id: 11,
+        type: 'mc',
+        passage: `"Isuk-isuk, Deni hudang tabuh lima... Di sakola, Deni diajar kalayan daria sarta sok mantuan babaturanana anu kasulitan..."`,
+        question: "Saha anu dibantuan ku Deni di sakola?",
+        options: ["a. Guru", "b. Tatangga", "c. Adina", "d. Babaturanana"],
+        answer: 3
+      },
+      {
+        id: 12,
+        type: 'mc',
+        passage: `"Di imah, manéhna ngabantu indungna nyapu buruan sarta nyiram tatangkalan..."`,
+        question: "Deni ngabantu indungna ku cara ...",
+        options: ["a. Ngumbah baju", "b. Nyapu buruan jeung nyiram tatangkalan", "c. Masak sangu", "d. Mésér balanjaan"],
+        answer: 1
+      },
+      {
+        id: 13,
+        type: 'mc',
+        passage: `"Isuk-isuk, Deni hudang tabuh lima... indit ka sakola... ngabantu indungna... Peutingna, Deni diajar heula..."`,
+        question: "Tema carita di luhur nyaéta ...",
+        options: ["a. Pakansi", "b. Kahirupan sapopoe", "c. Olahraga", "d. Kasenian"],
+        answer: 1
+      },
+      {
+        id: 14,
+        type: 'mc',
+        passage: `"Di sakola, Deni diajar kalayan daria... Di imah, manéhna ngabantu indungna..."`,
+        question: "Palajaran anu bisa dicokot tina carita nyaéta ...",
+        options: ["a. Kudu malas diajar", "b. Kudu nurut ka babaturan", "c. Kudu rajin diajar jeung mantuan kolot", "d. Kudu sering maén"],
+        answer: 2
+      },
+
+      // Q15-Q16
+      {
+        id: 15,
+        type: 'mc',
+        question: "Wangun karya sastra anu caritana pondok tur biasana aya bagian-bagian anu pamohalan (teu asup akal) disebut .....",
+        options: ["A. Carpon", "B. Dongeng", "C. Sajak", "D. Puisi"],
+        answer: 1
+      },
+      {
+        id: 16,
+        type: 'mc',
+        question: "Dongeng anu eusina raket jeung kapercayaan masarakat kana lelembutan atawa hal nu gaib disebut dongeng .....",
+        options: ["A. Sasakala", "B. Mite", "C. Sage", "D. Parabel"],
+        answer: 1
+      },
+
+      // Q17 (Puisi)
+      {
+        id: 17,
+        type: 'mc',
+        passage: `Pasawahan ngaremplang\nCaina cur cor\nHarerang alam pagunungan\nHiliwir angin\nNebakan hate kuring\nNu pinuh kamelang\nLembur kuring\nHirup terus dina hate kuring`,
+        question: "Kaayaan pasawahan dina puisi diluhur nyaeta .....",
+        options: ["A. saraat", "B. ngaremplang", "C. ngaremplong", "D. gumawang"],
+        answer: 1
+      },
+
+      // Q18-Q20
+      {
+        id: 18,
+        type: 'mc',
+        question: "Kalimah nu ngandung harti konotatip nya eta .....",
+        options: [
+          "A. Nina keur ngahariring kawih Sunda",
+          "B. Risna neuteup bentang di langit",
+          "C. Manuk dina tangkal keur ngahariring",
+          "D. Neng Fina teh bentangna"
+        ],
+        answer: 3
+      },
+      {
+        id: 19,
+        type: 'mc',
+        passage: `Tengetkeun kalimah-kalimah di handap ieu !\n1. Si Badru ngendog di kelas lima\n2. Mun aya kecap teu kaharti, teangan make kamusna\n3. Dina pipi Ahmad aya ceda urut labuh tina motor\n4. Mun lieur sirah geura nginum bintang tujuh`,
+        question: "Kalimah nu ngandung harti denotatif dina tabel di luhur nyaeta .....",
+        options: ["A. 1 jeung 2", "B. 1 jeung 3", "C. 2 jeung 3", "D. 2 jeung 4"],
+        answer: 2
+      },
+      {
+        id: 20,
+        type: 'mc',
+        question: "Neng Teti teh kembang desa di Cibeureum. Kecap kembang ngandung harti .....",
+        options: ["A. panggeulisna", "B. pangbodona", "C. pangbandelna", "D. pangdeulitna"],
+        answer: 0
+      },
+
+      // Q21-Q22 (Runtah)
+      {
+        id: 21,
+        type: 'mc',
+        passage: `Miceun Runtah Sembarangan\nHese sugan ngabenerkeun kalakuan anu salah, tah sapertos miceun runtah dimana wae nyieun atanapi nyebabkan lingkunangan urang jadi kotor, bau jeung sajabana. Lain eta hungkul sigana mah sapele tapi tingali dampak keur kahareupna nyaeta bisa nyababkeun banjir jeung panyakit, lian ti eta lingkungan jadi bau teu puguh, jeung lingkungan jadi tempat berkembangbiakna panyakit, ti mimiti panyakit kulit nepi ka panyakit diare.`,
+        question: "Salain lingkungan jadi kotor, naon deui dampak kahareupna lamun urang miceun runtah sambarangan nyaeta .....",
+        options: [
+          "A. susukan jadi bersih",
+          "B. lingkungan jadi endah tur asri",
+          "C. lingkungan jadi seungit runtah",
+          "D. nyababkeun banjir jeung panyakit"
+        ],
+        answer: 3
+      },
+      {
+        id: 22,
+        type: 'mc',
+        passage: `Miceun Runtah Sembarangan\nHese sugan ngabenerkeun kalakuan anu salah, tah sapertos miceun runtah dimana wae nyieun atanapi nyebabkan lingkunangan urang jadi kotor, bau jeung sajabana...`,
+        question: "Simpulan tina wacana di luhur nyaeta .....",
+        options: [
+          "A. teu menang miceun runtah sambarangan",
+          "B. runtah kudu dipiceun ka susukan",
+          "C. kudu ngajaga lingkungan",
+          "D. runtah kudu dikubur"
+        ],
+        answer: 0
+      },
+
+      // Q23-Q24 (Ali Agrem)
+      {
+        id: 23,
+        type: 'mc',
+        passage: `Dina kahirupan masyarakat Sunda dipikawanoh rupa-rupa kadaharan tradisional. ieu kadaharan tradisional baris dipedar anu bahan dasarna tina tipung beas, diantarana bandros, awug, bubur beureum, bubur bodas, nagasari, jeung nu lainna, salah sahijina nyaeta ali agrem, ieu kadaharan teh dijieunna tina tipung beas. Ari bahan nu dipakena nyaeta gula beureum, cai, uyah, jeung minyak kalapa...`,
+        question: "Rupa rupa kadaharan anu asalna lain tina tipung beas, nyaeta .....",
+        options: ["A. ali agrem", "B. nagasari", "C. awug", "D. comro"],
+        answer: 3
+      },
+      {
+        id: 24,
+        type: 'mc',
+        passage: `...Cara nyieun ali agrem teh kieu. Tipung beas dikucuran ku cai gula beureum. Diaduk sarta dipadetkeun nepi ka rata. Dijieunna buleud sarta bolong di tengah, saperti ali atawa cincin, tuluy digoreng nepi ka asak.`,
+        question: "Dihandap ieu cara nyieun ali agrem anu bener, nyaeta .....",
+        options: [
+          "A. tipung beas dikucuran ku cai gula beureum, diaduk sarta dipadetkeun nepi ka rata. Dijieunna buleud sarta bolong ditengah tuluy digoreng nepi ka asak.",
+          "B. tipung beas dikucuran ku cai gula beureum, diaduk ditutupan tuluy di goreng",
+          "C. tipung beas dikucuran ku cai gula beureum, dibuleudkeun sarta dibolongan di tengahnya tuluy disepan.",
+          "D. tipung beas dikucuran ku cai gula beureum, diaduk, di padeutkeun jeung di buleudkeun"
+        ],
+        answer: 0
+      },
+
+      // Q25-Q27
+      {
+        id: 25,
+        type: 'mc',
+        question: "Saha wae tokoh nu aya dina carpon di luhur?",
+        options: [
+          "A. Budi, Arif, Maman, jeung Burhan",
+          "B. Budi, Arif, Maman, jeung Udin",
+          "C. Budi, Udin, Maman, jeung Arif",
+          "D. Budi, Udin, Maman, jeung Burhan"
+        ],
+        answer: 0
+      },
+      {
+        id: 26,
+        type: 'mc',
+        question: "Dimana tempat kajadian dina carpon?",
+        options: ["A. Gunung Sangkar", "B. Gunung Poncot", "C. Gunung Sangkur", "D. Gunung Jati"],
+        answer: 2
+      },
+      {
+        id: 27,
+        type: 'mc',
+        question: "Ngagarandong naon maranehna ka gunung teh?",
+        options: ["A. samak", "B. sangu", "C. rangsel", "D. Cai"],
+        answer: 1
+      },
+
+      // Q28-Q30
+      {
+        id: 28,
+        type: 'mc',
+        question: "Basa aya ..... di Jakarta, rea imah gedong anu barejad.\nKecap anu luyu pikeun ngeusian titik-titik dina kalimah di luhur nyaeta .....",
+        options: ["A. lini", "B. urug", "C. angin topan", "D. samagaha"],
+        answer: 0
+      },
+      {
+        id: 29,
+        type: 'mc',
+        question: "Kecap panyambung nu luyu pikeun nyambungkeun dua kalimah nyaéta...",
+        options: ["a. Atuh", "b. Jeung", "c. Ngan", "d. Sarta"],
+        answer: 1
+      },
+      {
+        id: 30,
+        type: 'mc',
+        question: "Kecap “meuli” dina kecap paguneman lemesna/hartina dina tatakeus nyaéta...",
+        options: ["a. Beuli", "b. Tumbas", "c. Mere", "d. Ngical"],
+        answer: 1
+      },
+
+      // Q31: Paguneman Drag/Select Interactive
+      {
+        id: 31,
+        type: 'paguneman',
+        question: "Ngalengkepan Paguneman! Lengkapan paguneman di handap ku cara milih kecap anu merenah!",
+        dialogue: [
+          { speaker: "Udin", text: "Bén, ameng ka bumi Uu, yu!" },
+          { speaker: "Béni", text: "[BLANK_1], badé améng naon kitu?", key: 1, correct: "Hayu" },
+          { speaker: "Udin", text: "Uu, gaduh kaulinan ular tangga." },
+          { speaker: "Béni", text: "Ah, ulah kaulinan [BLANK_2].", key: 2, correct: "Oray tangga" },
+          { speaker: "Udin", text: "Kaulinan [BLANK_3], atuh?", key: 3, correct: "Naon" },
+          { speaker: "Béni", text: "Kumaha mun urang maén panggal." },
+          { speaker: "Udin", text: "Mana kitu [BLANK_4] nu Béni?", key: 4, correct: "Panggal" },
+          { speaker: "Béni", text: "Ke, urang candak heula ka [BLANK_5].", key: 5, correct: "Rorompok" },
+          { speaker: "Udin", text: "Enya, sok [BLANK_6] di dieu.", key: 6, correct: "Diantosan" },
+          { speaker: "Béni", text: "Antosan, nya, sakedap." },
+          { speaker: "Udin", text: "Teu kenging [BLANK_7], nya?", key: 7, correct: "Henteu" },
+          { speaker: "Béni", text: "Moal, atuh, ké rék lumpat." },
+          { speaker: "Udin", text: "Aya [BLANK_8] téh, Bén?", key: 8, correct: "Aya" },
+          { speaker: "Béni", text: "[BLANK_9], ieu yeuh.", key: 9, correct: "Enya" },
+          { speaker: "Udin", text: "Hayu, atuh urang ka bumi Uu ayeuna." },
+          { speaker: "Béni", text: "[BLANK_10].", key: 10, correct: "Hayu" }
+        ],
+        wordBank: ["Naon", "Rorompok", "Aya", "Bumi", "Hayu", "Enya", "Henteu", "Oray tangga", "Diantosan", "Panggal"]
+      },
+
+      // Q32-Q35: Essay Questions
+      {
+        id: 32,
+        type: 'essay',
+        question: "1. Naon anu dimaksud obat tradisional? Sebutkeun 3 obat tradisional nu biasa di pake hidep!",
+        sampleAnswer: "Obat tradisional nyaéta obat anu dijieun tina bahan-bahan alam kayaning tutuwuhan, akar, atawa rempah-rempah tanpa bahan kimia sintétis. Contona: 1) Jahe, 2) Kunyit, 3) Kencur / Jamu."
+      },
+      {
+        id: 33,
+        type: 'essay',
+        question: "2. Kajadian sapopoe naon nu hidep pernah alaman nu menarik jeung bisa di caritakeun?",
+        sampleAnswer: "Conto Jawaban: Kajadian anu pikaresepeun nyaéta nalika diajar sapédah babarengan jeung babaturan di buruan sakola nalika peré."
+      },
+      {
+        id: 34,
+        type: 'essay',
+        question: "3. Kumaha cara urang ngajaga jeung ngalestarikeun pepelakan obat tradisional?",
+        sampleAnswer: "Cara ngajagana nyaéta ku cara melak apoték hidup (toga) di buruan imah, nyiramna unggal poé, méré pupuk, sarta teu ngaruksak tatangkalan obat."
+      },
+      {
+        id: 35,
+        type: 'essay',
+        question: "4. Caritakeun singket ngeunaan sasakala situ patenggang!",
+        sampleAnswer: "Sasakala Situ Patenggang nyaéta carita ngeunaan cinta Ki Kian Santang jeung Dewi Rengganis anu sasarengan patepang (patenggang-tenggang/silih teangan) nepi ka nyieun situ jeung pulo Asmara di tengahna."
+      },
+      {
+        id: 36,
+        type: 'essay',
+        question: "5. Tuliskeun rupa-rupa dongeng jeung conto caritana!",
+        sampleAnswer: "Rupa-rupa dongéng: 1) Dongéng Mite (conto: Nyi Roro Kidul), 2) Dongéng Fabél (conto: Sakadang Kuya jeung Monyét), 3) Sasakala (conto: Tangkuban Parahu / Situ Patenggang), 4) Parabel (conto: Si Kabayan)."
+      }
+    ];
+
+    // STATE VARIABLES
+    let currentQIndex = 0;
+    let studentAnswers = {}; // qId -> answer (number/string/object)
+    let bookmarkedQuestions = new Set();
+    let timerInterval = null;
+    let timeRemaining = 120 * 60; // 120 minutes in seconds
+    let studentMeta = { name: '', class: 'V (Lima)', absen: '' };
+
+    // INITIALIZATION
+    window.onload = function() {
+      // Warm up UI
+    };
+
+    function startExam() {
+      const nameInput = document.getElementById('studentNameInput').value.trim();
+      const absenInput = document.getElementById('studentAbsenInput').value.trim();
+
+      if (!nameInput) {
+        alert('Mangga lebetkeun wasta lengkap hidep heula!');
+        return;
+      }
+
+      studentMeta.name = nameInput;
+      studentMeta.absen = absenInput || '-';
+
+      document.getElementById('displayName').innerText = `${studentMeta.name} (${studentMeta.absen})`;
+      document.getElementById('startScreen').classList.add('hidden');
+      document.getElementById('mainExamApp').classList.remove('hidden');
+
+      // Initialize Grid & Render Q1
+      renderGrid();
+      loadQuestion(0);
+      startTimer();
+    }
+
+    function startTimer() {
+      timerInterval = setInterval(() => {
+        timeRemaining--;
+        updateTimerDisplay();
+
+        if (timeRemaining <= 0) {
+          clearInterval(timerInterval);
+          alert('Waktu tos seeup! Hasil ujian baris dikumpulkeun sacara otomatis.');
+          submitExam();
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const minutes = Math.floor(timeRemaining / 60);
+      const seconds = timeRemaining % 60;
+      const formatted = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+      const timerEl = document.getElementById('timerDisplay');
+      timerEl.innerText = formatted;
+
+      if (timeRemaining < 300) { // < 5 mins
+        timerEl.classList.remove('text-amber-300');
+        timerEl.classList.add('text-red-400', 'animate-ping');
+      }
+    }
+
+    function renderGrid() {
+      const gridContainer = document.getElementById('qGrid');
+      gridContainer.innerHTML = '';
+
+      questions.forEach((q, idx) => {
+        const btn = document.createElement('button');
+        btn.id = `grid-btn-${idx}`;
+        btn.innerText = idx + 1;
+        btn.className = `h-9 rounded-lg font-bold text-xs flex items-center justify-center border transition-all duration-150 ${getGridClass(idx)}`;
+        btn.onclick = () => loadQuestion(idx);
+        gridContainer.appendChild(btn);
+      });
+
+      updateAnsweredCount();
+    }
+
+    function getGridClass(idx) {
+      const qId = questions[idx].id;
+      const isCurrent = idx === currentQIndex;
+      const isBookmarked = bookmarkedQuestions.has(qId);
+      const isAnswered = studentAnswers[qId] !== undefined && studentAnswers[qId] !== '' && 
+                         (typeof studentAnswers[qId] !== 'object' || Object.keys(studentAnswers[qId]).length > 0);
+
+      let base = "border-slate-300 text-slate-700 bg-slate-100 hover:bg-slate-200";
+
+      if (isAnswered) {
+        base = "bg-sunda-600 text-white border-sunda-700 shadow-sm";
+      }
+
+      if (isBookmarked) {
+        base = "bg-amber-400 text-slate-900 border-amber-500 font-extrabold";
+      }
+
+      if (isCurrent) {
+        base += " ring-2 ring-sunda-500 ring-offset-1 font-black scale-105";
+      }
+
+      return base;
+    }
+
+    function updateGridStyle(idx) {
+      const btn = document.getElementById(`grid-btn-${idx}`);
+      if (btn) {
+        btn.className = `h-9 rounded-lg font-bold text-xs flex items-center justify-center border transition-all duration-150 ${getGridClass(idx)}`;
+      }
+    }
+
+    function updateAnsweredCount() {
+      const count = Object.keys(studentAnswers).filter(k => {
+        const val = studentAnswers[k];
+        if (typeof val === 'object') return Object.keys(val).length > 0;
+        return val !== undefined && val !== '';
+      }).length;
+      document.getElementById('answeredCountBadge').innerText = `${count} / ${questions.length} Terisi`;
+    }
+
+    function loadQuestion(idx) {
+      const prevIdx = currentQIndex;
+      currentQIndex = idx;
+      
+      // Render grid if empty or missing elements
+      const gridContainer = document.getElementById('qGrid');
+      if (gridContainer && gridContainer.children.length === 0) {
+        renderGrid();
+      } else {
+        updateGridStyle(prevIdx);
+        updateGridStyle(currentQIndex);
+      }
+
+      const q = questions[idx];
+
+      // Question counter & Category badge
+      document.getElementById('currentQNumDisplay').innerText = idx + 1;
+      const badge = document.getElementById('questionCategoryBadge');
+      if (q.type === 'mc') {
+        badge.innerText = "Pilihan Ganda";
+        badge.className = "px-3 py-1 bg-sunda-100 text-sunda-800 text-xs font-bold rounded-full uppercase tracking-wide border border-sunda-200";
+      } else if (q.type === 'paguneman') {
+        badge.innerText = "Ngalengkepan Paguneman";
+        badge.className = "px-3 py-1 bg-blue-100 text-blue-800 text-xs font-bold rounded-full uppercase tracking-wide border border-blue-200";
+      } else {
+        badge.innerText = "Soal Esai";
+        badge.className = "px-3 py-1 bg-purple-100 text-purple-800 text-xs font-bold rounded-full uppercase tracking-wide border border-purple-200";
+      }
+
+      // Bookmark Button State
+      const isBookmarked = bookmarkedQuestions.has(q.id);
+      const bIcon = document.getElementById('bookmarkIcon');
+      const bText = document.getElementById('bookmarkText');
+      if (isBookmarked) {
+        bIcon.className = "fas fa-bookmark text-amber-500";
+        bText.innerText = "Ditandaan (Ragu)";
+      } else {
+        bIcon.className = "far fa-bookmark text-amber-500";
+        bText.innerText = "Tandaan Soal (Ragu)";
+      }
+
+      // Passage display
+      const passageContainer = document.getElementById('passageContainer');
+      if (q.passage) {
+        passageContainer.classList.remove('hidden');
+        document.getElementById('passageContent').innerText = q.passage;
+      } else {
+        passageContainer.classList.add('hidden');
+      }
+
+      // Question Text
+      document.getElementById('questionText').innerText = q.question;
+
+      // Options vs Essay vs Paguneman Containers
+      const optionsContainer = document.getElementById('optionsContainer');
+      const essayContainer = document.getElementById('essayContainer');
+      optionsContainer.innerHTML = '';
+
+      if (q.type === 'mc') {
+        optionsContainer.classList.remove('hidden');
+        essayContainer.classList.add('hidden');
+
+        q.options.forEach((optText, optIdx) => {
+          const isSelected = studentAnswers[q.id] === optIdx;
+          const optDiv = document.createElement('div');
+          optDiv.className = `p-4 rounded-xl border-2 cursor-pointer transition-all flex items-center justify-between ${
+            isSelected 
+              ? 'border-sunda-600 bg-sunda-50/80 text-sunda-900 font-semibold shadow-sm' 
+              : 'border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50 text-slate-700'
+          }`;
+          optDiv.onclick = () => selectMcOption(q.id, optIdx);
+
+          optDiv.innerHTML = `
+            <div class="flex items-center space-x-3">
+              <span class="w-7 h-7 rounded-full flex items-center justify-center font-bold text-xs ${
+                isSelected ? 'bg-sunda-600 text-white' : 'bg-slate-200 text-slate-600'
+              }">${String.fromCharCode(65 + optIdx)}</span>
+              <span class="text-sm sm:text-base">${optText}</span>
+            </div>
+            ${isSelected ? '<i class="fas fa-check-circle text-sunda-600 text-lg"></i>' : ''}
+          `;
+          optionsContainer.appendChild(optDiv);
+        });
+      } 
+      else if (q.type === 'paguneman') {
+        optionsContainer.classList.remove('hidden');
+        essayContainer.classList.add('hidden');
+
+        // Render interactive dialogue with dropdown selects
+        const pagWrapper = document.createElement('div');
+        pagWrapper.className = "space-y-3 bg-slate-50 p-4 rounded-xl border border-slate-200 text-sm";
+        
+        let currentAnsObj = studentAnswers[q.id] || {};
+
+        q.dialogue.forEach((line, lIdx) => {
+          const lineDiv = document.createElement('div');
+          lineDiv.className = "flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3 py-1.5 border-b border-slate-200/60 last:border-0";
+          
+          if (line.key) {
+            // Interactive blank line
+            const parts = line.text.split(`[BLANK_${line.key}]`);
+            const selectedVal = currentAnsObj[line.key] || "";
+
+            let selectHtml = `<select onchange="savePagunemanAns(${q.id}, ${line.key}, this.value)" 
+              class="px-2.5 py-1.5 bg-white border-2 border-sunda-500 rounded-lg text-sunda-800 font-bold outline-none focus:ring-2 focus:ring-sunda-600 mx-1">
+                <option value="">-- Pilih Kecap --</option>`;
+            
+            q.wordBank.forEach(word => {
+              selectHtml += `<option value="${word}" ${selectedVal === word ? 'selected' : ''}>${word}</option>`;
+            });
+            selectHtml += `</select>`;
+
+            lineDiv.innerHTML = `
+              <span class="font-bold text-sunda-800 min-w-[60px]">${line.speaker}:</span>
+              <span class="text-slate-700">${parts[0]} ${selectHtml} ${parts[1] || ''}</span>
+            `;
+          } else {
+            // Regular text line
+            lineDiv.innerHTML = `
+              <span class="font-bold text-slate-800 min-w-[60px]">${line.speaker}:</span>
+              <span class="text-slate-600">${line.text}</span>
+            `;
+          }
+          pagWrapper.appendChild(lineDiv);
+        });
+
+        optionsContainer.appendChild(pagWrapper);
+      } 
+      else if (q.type === 'essay') {
+        optionsContainer.classList.add('hidden');
+        essayContainer.classList.remove('hidden');
+
+        const textarea = document.getElementById('essayInput');
+        textarea.value = studentAnswers[q.id] || '';
+        textarea.oninput = (e) => {
+          studentAnswers[q.id] = e.target.value;
+          updateGridStyle(currentQIndex);
+          updateAnsweredCount();
+        };
+      }
+
+      // Prev / Next button state
+      document.getElementById('prevBtn').disabled = idx === 0;
+      const nextBtn = document.getElementById('nextBtn');
+      if (idx === questions.length - 1) {
+        nextBtn.innerHTML = 'Selesai & Kumpulkeun <i class="fas fa-check-circle ml-2"></i>';
+        nextBtn.className = "px-6 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-semibold text-sm transition flex items-center shadow-md";
+      } else {
+        nextBtn.innerHTML = 'Saterusna <i class="fas fa-chevron-right ml-2"></i>';
+        nextBtn.className = "px-6 py-2.5 rounded-xl bg-sunda-600 hover:bg-sunda-700 text-white font-semibold text-sm transition flex items-center shadow-md";
+      }
+    }
+
+    function selectMcOption(qId, optIdx) {
+      studentAnswers[qId] = optIdx;
+      updateGridStyle(currentQIndex);
+      updateAnsweredCount();
+      loadQuestion(currentQIndex); // refresh highlight
+    }
+
+    function savePagunemanAns(qId, key, val) {
+      if (!studentAnswers[qId]) studentAnswers[qId] = {};
+      if (val) {
+        studentAnswers[qId][key] = val;
+      } else {
+        delete studentAnswers[qId][key];
+      }
+      updateGridStyle(currentQIndex);
+      updateAnsweredCount();
+    }
+
+    function toggleBookmark() {
+      const qId = questions[currentQIndex].id;
+      if (bookmarkedQuestions.has(qId)) {
+        bookmarkedQuestions.delete(qId);
+      } else {
+        bookmarkedQuestions.add(qId);
+      }
+      updateGridStyle(currentQIndex);
+      loadQuestion(currentQIndex);
+    }
+
+    function prevQuestion() {
+      if (currentQIndex > 0) {
+        loadQuestion(currentQIndex - 1);
+      }
+    }
+
+    function nextQuestion() {
+      if (currentQIndex < questions.length - 1) {
+        loadQuestion(currentQIndex + 1);
+      } else {
+        confirmSubmit();
+      }
+    }
+
+    function confirmSubmit() {
+      const unanswered = questions.length - Object.keys(studentAnswers).length;
+      let msg = 'Naha hidep parantos yakin hoyong ngumpulkeun jawaban ujian ieu?';
+      if (unanswered > 0) {
+        msg += `\n\nPerhatian: Masih aya ${unanswered} soal anu acan diwaler!`;
+      }
+
+      if (window.confirm(msg)) {
+        submitExam();
+      }
+    }
+
+    function submitExam() {
+      clearInterval(timerInterval);
+
+      // Calculate PG Score
+      let correctPg = 0;
+      let totalPg = 0;
+
+      questions.forEach(q => {
+        if (q.type === 'mc') {
+          totalPg++;
+          if (studentAnswers[q.id] === q.answer) {
+            correctPg++;
+          }
+        }
+      });
+
+      const pgPercentage = Math.round((correctPg / totalPg) * 100);
+
+      // Count Essays Answered
+      let essayAnsweredCount = 0;
+      questions.filter(q => q.type === 'essay').forEach(q => {
+        if (studentAnswers[q.id] && studentAnswers[q.id].trim() !== '') {
+          essayAnsweredCount++;
+        }
+      });
+
+      // Populate Result Modal
+      document.getElementById('resName').innerText = studentMeta.name;
+      document.getElementById('resClass').innerText = `${studentMeta.class} / No. ${studentMeta.absen}`;
+      document.getElementById('resDate').innerText = new Date().toLocaleDateString('id-ID', {
+        weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+      });
+      
+      const timeSpentSec = (120 * 60) - timeRemaining;
+      const spentMin = Math.floor(timeSpentSec / 60);
+      const spentSec = timeSpentSec % 60;
+      document.getElementById('resTimeUsed').innerText = `${spentMin} Menit ${spentSec} Detik`;
+
+      document.getElementById('resPgScore').innerText = `${correctPg} / ${totalPg}`;
+      document.getElementById('resPgPercent').innerText = `${pgPercentage}%`;
+      
+      const badgeEl = document.getElementById('resStatusBadge');
+      if (pgPercentage >= 75) {
+        badgeEl.innerText = "TUNTAS (KKM TERCAReach)";
+        badgeEl.className = "text-[11px] font-bold text-sunda-700 bg-sunda-100 px-2 py-0.5 rounded inline-block mt-1";
+      } else {
+        badgeEl.innerText = "PERLU REMIDIAL";
+        badgeEl.className = "text-[11px] font-bold text-red-700 bg-red-100 px-2 py-0.5 rounded inline-block mt-1";
+      }
+
+      document.getElementById('resEssayCount').innerText = `${essayAnsweredCount} / 5`;
+
+      // Render PG Breakdown
+      const breakdownContainer = document.getElementById('pgBreakdownList');
+      breakdownContainer.innerHTML = '';
+      
+      questions.filter(q => q.type === 'mc').forEach((q, idx) => {
+        const userAns = studentAnswers[q.id];
+        const isCorrect = userAns === q.answer;
+
+        const row = document.createElement('div');
+        row.className = `p-2.5 rounded-lg border flex items-start justify-between ${
+          isCorrect ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-red-50 border-red-200 text-red-900'
+        }`;
+
+        const userAnsText = userAns !== undefined ? q.options[userAns] : 'Teu diwaler';
+        const correctAnsText = q.options[q.answer];
+
+        row.innerHTML = `
+          <div>
+            <p class="font-bold">Soal #${idx + 1}: ${q.question.substring(0, 60)}...</p>
+            <p class="mt-0.5">Jawaban Hidep: <span class="font-semibold">${userAnsText}</span></p>
+            ${!isCorrect ? `<p class="text-[11px] text-emerald-700 font-semibold">Kunci Bener: ${correctAnsText}</p>` : ''}
+          </div>
+          <div class="ml-2 font-bold text-sm">
+            ${isCorrect ? '<i class="fas fa-check text-emerald-600"></i>' : '<i class="fas fa-times text-red-600"></i>'}
+          </div>
+        `;
+        breakdownContainer.appendChild(row);
+      });
+
+      // Render Essay Review
+      const essayReviewContainer = document.getElementById('essayReviewList');
+      essayReviewContainer.innerHTML = '';
+
+      questions.filter(q => q.type === 'essay').forEach((q, idx) => {
+        const userEssay = studentAnswers[q.id] || '(Teu aya jawaban/kosong)';
+        
+        const card = document.createElement('div');
+        card.className = "p-3 bg-slate-50 border border-slate-200 rounded-xl space-y-1.5";
+        card.innerHTML = `
+          <p class="font-bold text-slate-800">${q.question}</p>
+          <div class="bg-white p-2.5 rounded border border-slate-200 text-slate-700">
+            <span class="text-[10px] font-bold uppercase text-slate-400 block">Jawaban Siswa:</span>
+            <p class="italic">${userEssay}</p>
+          </div>
+          <div class="bg-sunda-50 p-2.5 rounded border border-sunda-200 text-sunda-900">
+            <span class="text-[10px] font-bold uppercase text-sunda-600 block">Contoh Kunci Jawaban Bener:</span>
+            <p class="font-medium">${q.sampleAnswer}</p>
+          </div>
+        `;
+        essayReviewContainer.appendChild(card);
+      });
+
+      // Show Result Modal
+      document.getElementById('resultModal').classList.remove('hidden');
+    }
+
+    function closeResultModal() {
+      document.getElementById('resultModal').classList.add('hidden');
+    }
+  </script>
+</body>
+</html>
